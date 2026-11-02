@@ -1,6 +1,14 @@
-const express = require ("express")
+require("dns").setServers(["8.8.8.8", "8.8.4.4"])
+require("dotenv").config()
+const express = require("express")
 const app = express()
 const PORT = 3001
+const mongoose = require("mongoose")
+
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => console.log("connected to MongoDB"))
+    .catch(err => console.log("MONGO ERROR:", err))
+
 
 app.use(express.json())
 
