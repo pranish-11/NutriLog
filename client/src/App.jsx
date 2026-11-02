@@ -1,4 +1,4 @@
-import {useState} from "react"
+import {useState , useEffect} from "react"
 import "./App.css"
 import Dashboard from "./components/Dashboard.jsx"
 import { dailyTarget, sampleEntries} from "./data/sampleData.js"
@@ -9,7 +9,14 @@ function App() {
 
   const [screen , setScreen] = useState("dashboard")
   
-  const [entries , setEntries] = useState(sampleEntries)
+  const [entries , setEntries] = useState([])
+  useEffect(() => {
+    fetch("/api/entries")
+    .then(res => res.json())
+    .then(data => setEntries(data))
+
+  },[])
+
      const now = new Date()
   const sunday = new Date(now)
   sunday.setDate(now.getDate() - now.getDay())
@@ -40,33 +47,38 @@ function App() {
   }
 
   function handleSave(entry){
-    const withId = {...entry, id : Math.max (...entries.map(e => e.id)) +1}
-    setEntries([...entries,withId])
-    setScreen("logs")
+    fetch("/api/entries" , {
+      method:"POST",
+      headers:{"Content-Type" : "application/json"},
+      body:JSON.stringify(entry)
+
+    })
+
+    .then(res => res.json())
+    .then(withId => {
+      setEntries([...entries,withId])
+      setScreen("logs")
+      
+    })
     
 
   }
 
-  function handleDelete(id) {
-    setEntries(entries.filter(e => e.id !== id))
+   function handleDelete(id) {
+    fetch("/api/entries/" + id, {
+      method: "DELETE"
+    })
+    .then(() => setEntries(entries.filter(e => e.id !== id)))
   }
 
-  function handleUpdate(id, newQty){
-    setEntries(entries.map(e=> {
-      if (e.id !== id) return e
-
-      const scale = newQty/e.quantity
-      return{
-        ...e,
-        quantity: newQty,
-        calories: Math.round(e.calories * scale),
-        protein: Math.round(e.protein * scale),
-        carbs: Math.round(e.carbs * scale),
-        fat: Math.round(e.fat * scale)
-       
-
-      }
-    }))
+  function handleUpdate(id, newQty) {
+    fetch("/api/entries/" + id, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ quantity: newQty })
+    })
+    .then(res => res.json())
+    .then(updated => setEntries(entries.map(e => e.id === id ? updated : e)))
   }
 
   return(<div className="app">
@@ -91,5 +103,6 @@ function App() {
 
   </div>)
 }
+
 
 export default App;
