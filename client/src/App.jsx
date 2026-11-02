@@ -1,7 +1,7 @@
 import {useState , useEffect} from "react"
 import "./App.css"
 import Dashboard from "./components/Dashboard.jsx"
-import { dailyTarget, sampleEntries} from "./data/sampleData.js"
+const dailyTarget = 3000
 import LogList from "./components/LogList.jsx";
 import AddFood from "./components/AddFood.jsx";
 
