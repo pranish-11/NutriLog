@@ -2,9 +2,9 @@
 
 body {
   margin: 0;
-  background: #f5f5f5;
+  background: #f6f6f6;
   font-family: -apple-system, "Segoe UI", sans-serif;
-  color: #333;
+  color: #222;
 }
 
 .app {
@@ -16,22 +16,29 @@ body {
 header h1 {
   font-size: 22px;
   margin: 0 0 8px;
+  color: #111;
 }
 
-nav { border-bottom: 1px solid #e0e0e0; display: flex; }
+/* tabs as pills instead of the double-border notch */
+nav {
+  display: flex;
+  gap: 4px;
+}
 
 .tab {
   border: none;
   background: none;
-  padding: 10px 14px;
+  padding: 9px 14px;
   font-size: 15px;
   color: #888;
   cursor: pointer;
+  border-radius: 7px;
 }
+.tab:hover { color: #333; }
 .tab.active {
-  color: #222;
+  color: #fff;
   font-weight: 600;
-  border-bottom: 2px solid #222;
+  background: #111;
 }
 
 .day-strip {
@@ -48,8 +55,8 @@ nav { border-bottom: 1px solid #e0e0e0; display: flex; }
   border-radius: 6px;
   cursor: pointer;
 }
-.day:hover { background: #e9e9e9; }
-.day.active { background: #222; color: #fff; font-weight: 600; }
+.day:hover { background: #eaeaea; }
+.day.active { background: #111; color: #fff; font-weight: 600; }
 
 main > div {
   background: #fff;
@@ -59,7 +66,7 @@ main > div {
   border: 1px solid #e9e9e9;
 }
 
-h2 { margin: 0 0 10px; font-size: 17px; }
+h2 { margin: 0 0 10px; font-size: 17px; color: #111; }
 h3 {
   color: #999;
   font-size: 12px;
@@ -73,7 +80,7 @@ ul { padding: 0; list-style: none; }
 .dashboard p:first-of-type {
   font-size: 30px;
   font-weight: 700;
-  color: #222;
+  color: #111;
   margin: 4px 0;
 }
 
@@ -102,9 +109,9 @@ button:hover { background: #f0f0f0; }
 
 .log-entry button:first-of-type { margin-left: auto; }
 .log-entry button:last-of-type {
-  background: #222;
+  background: #111;
   color: #fff;
-  border-color: #222;
+  border-color: #111;
 }
 .log-entry button:last-of-type:hover { background: #000; }
 .log-entry input { width: 70px; padding: 4px; }
@@ -122,12 +129,17 @@ form select, form input {
   border: 1px solid #ccc;
   border-radius: 6px;
   margin-top: 4px;
+  background: #fff;
+}
+form select:focus, form input:focus {
+  outline: none;
+  border-color: #888;
 }
 form button[type="submit"] {
   width: 100%;
   margin-top: 18px;
   padding: 11px;
-  background: #222;
+  background: #111;
   border: none;
   color: #fff;
   font-size: 15px;
@@ -136,6 +148,12 @@ form button[type="submit"] {
   cursor: pointer;
 }
 form button[type="submit"]:hover { background: #000; }
+
+.live-kcal {
+  font-weight: 600;
+  color: #111;
+  margin: 8px 0 0;
+}
 
 .search-row { display: flex; gap: 6px; }
 .search-row input { flex: 1; width: auto; }

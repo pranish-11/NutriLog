@@ -20,7 +20,7 @@ function AddFood({ onSave }) {
 
     function handleSubmit(e) {
         e.preventDefault()
-        const qty = Number(quantity)
+        const qty = quantity ? Number(quantity) : 100
         if (!selected || !qty || qty <= 0) return   // no food picked = no save
 
         onSave({
@@ -46,7 +46,7 @@ function AddFood({ onSave }) {
             <form onSubmit={handleSubmit}>
             <label>Search food (USDA database)</label>
             <div className="search-row">
-                <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="e.g. banana, egg, oats" />
+                <input value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); doSearch() } }} placeholder="e.g. banana, egg, oats" />
                 <button type="button" onClick={doSearch}>Search</button>
             </div>
 
@@ -63,8 +63,8 @@ function AddFood({ onSave }) {
             {/* picked food confirmation */}
             {selected && <p><strong>{selected.name}</strong> — {selected.calories} kcal / 100g</p>}
 
-            {selected && Number(quantity) > 0 &&
-            <p className="live-kcal">= {Math.round(selected.calories * Number(quantity) / 100)} kcal</p>}
+            {selected && 
+            <p className="live-kcal">= {Math.round(selected.calories * (Number(quantity) || 100)/100)} kcal</p>}
 
             <label>Quantity (g / ml)</label>
             <input type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
