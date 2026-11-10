@@ -1,0 +1,11 @@
+[Unit]
+Description=NutriLog API
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/nutrilog
+ExecStart=/usr/bin/node index.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
