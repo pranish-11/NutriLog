@@ -140,9 +140,11 @@ jobs:
           IP: ${{ steps.instance.outputs.ip }}
         run: |
           ssh $SSH_OPTS ec2-user@"$IP" <<'ENDSSH'
+          set -e
           sudo dnf install -y nodejs20 || sudo dnf install -y nodejs
           node --version
-          mkdir -p /opt/nutrilog
+          sudo mkdir -p /opt/nutrilog
+          sudo chown -R ec2-user:ec2-user /opt/nutrilog
           rm -rf /opt/nutrilog/*
           tar -xzf /tmp/server.tar.gz -C /opt/nutrilog
           cd /opt/nutrilog && npm install --omit=dev --no-audit --no-fund
