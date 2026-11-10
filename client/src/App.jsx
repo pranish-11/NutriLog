@@ -95,7 +95,7 @@ function App() {
       {screen === "dashboard"
         ? <Dashboard target={dailyTarget} summary={totals} day = {day} />
         : screen === "logs" ? <LogList entries={entries} day = {day} onDelete={handleDelete} onUpdate ={handleUpdate} />
-        : <AddFood onSave={handleSave}/>
+        : <AddFood onSave={handleSave} day={day} />
       }
       
     </main>

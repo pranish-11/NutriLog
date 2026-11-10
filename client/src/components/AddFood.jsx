@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-function AddFood({ onSave }) {
+function AddFood({ onSave, day }) {
 
     const [query, setQuery] = useState("")
     const [results, setResults] = useState([])
@@ -28,7 +28,7 @@ function AddFood({ onSave }) {
             quantity: qty,
             unit: selected.unit,
             meal: meal,
-            date: new Date().toISOString().slice(0, 10),
+            date: day,
             calories: Math.round(selected.calories * qty / 100),
             protein: Math.round(selected.protein * qty / 100),
             carbs: Math.round(selected.carbs * qty / 100),
