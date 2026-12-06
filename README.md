@@ -20,6 +20,7 @@ A full-stack calorie and food diary. Search real foods from the USDA database, l
 
 ## Project Structure
 
+```
 NutriLog/
 ├── client/                        # React app (frontend)
 │   ├── vite.config.js             # dev proxy: /api -> localhost:3001
@@ -51,6 +52,7 @@ NutriLog/
 └── .github/
     └── workflows/
         └── deploy.yml             # CI/CD: build + deploy on push
+```
         
 ## Run Locally
 
