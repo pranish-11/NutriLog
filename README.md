@@ -19,33 +19,39 @@ A full-stack calorie and food diary. Search real foods from the USDA database, l
 - **Deploy:** AWS EC2 (CloudFormation) + GitHub Actions + nginx + systemd
 
 ## Project Structure
+
 NutriLog/
-├── client/                     # React app
-│   ├── vite.config.js          # dev proxy: /api -> localhost:3001
+├── client/                        # React app (frontend)
+│   ├── vite.config.js             # dev proxy: /api -> localhost:3001
 │   └── src/
-│       ├── App.jsx             # state hub (entries, selected day, screen)
+│       ├── App.jsx                # state hub: entries, selected day, screen
+│       ├── App.css                # styling
 │       └── components/
-│           ├── Dashboard.jsx   # daily totals vs target
-│           ├── LogList.jsx     # entries grouped by meal
-│           ├── LogEntry.jsx    # single row, edit/delete
-│           └── AddFood.jsx     # search, pick, quantity, save
-├── server/                     # Express API on port 3001
-│   ├── index.js                # glue: env, connect DB, mount routers, listen
-│   ├── ConnectDB.js            # mongoose.connect(MONGO_URI)
-│   ├── schema/Entry.js         # entry schema + model
+│           ├── Dashboard.jsx      # daily totals vs target
+│           ├── LogList.jsx        # entries grouped by meal
+│           ├── LogEntry.jsx       # single row: edit / delete
+│           └── AddFood.jsx        # search, pick, quantity, save
+├── server/                        # Express API (backend, port 3001)
+│   ├── index.js                   # glue: load env, connect DB, mount routers, listen
+│   ├── ConnectDB.js               # mongoose.connect(MONGO_URI)
+│   ├── .env                       # MONGO_URI + USDA_KEY (git-ignored)
+│   ├── schema/
+│   │   └── Entry.js               # entry schema + model
 │   ├── controller/
-│   │   ├── entryController.js  # list / create / update / remove
-│   │   └── usdaController.js   # USDA search proxy
+│   │   ├── entryController.js     # list / create / update / remove
+│   │   └── usdaController.js      # USDA food search proxy
 │   └── routes/
-│       ├── entryRouter.js      # /api/entries
-│       └── foodRouter.js       # /api/foods
-├── infra/ec2-instance.yaml     # CloudFormation: EC2 + security group (22, 80)
+│       ├── entryRouter.js         # /api/entries (GET, POST, PUT, DELETE)
+│       └── foodRouter.js          # /api/foods (GET)
+├── infra/
+│   └── ec2-instance.yaml          # CloudFormation: EC2 + security group (22, 80)
 ├── deploy/
-│   ├── nginx.conf              # serves React, proxies /api to :3001
-│   └── nutrilog.service        # systemd unit for the API
-└── .github/workflows/deploy.yml  # build and deploy on push
-
-
+│   ├── nginx.conf                 # serves React build, proxies /api -> :3001
+│   └── nutrilog.service           # systemd unit: runs API 24/7
+└── .github/
+    └── workflows/
+        └── deploy.yml             # CI/CD: build + deploy on push
+        
 ## Run Locally
 
 You need Node 18+ and two terminals.
